@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disc Dog Deck V05 · User guide</title>
+<meta name="description" content="How to use the Disc Dog Deck V05 competition timer: quick start, buttons, status lights, changing sounds, settings, firmware and specs.">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./"><img src="images/logo.jpg" alt=""><span>Disc Dog Deck</span></a>
+    <nav class="model-switch" aria-label="Deck model">
+      <a href="./" aria-current="page">V05</a>
+      <a href="v03.html">V03 (2025–2026)</a>
+    </nav>
+    <a class="buy" href="https://www.etsy.com/listing/4387106969/disc-dog-deck">Buy</a>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="toc" aria-label="On this page">
+    <p class="label">On this page</p>
+    <ol>
+      <li><a href="#start">Quick start</a></li>
+      <li><a href="#buttons">Buttons</a></li>
+      <li><a href="#lights">Lights &amp; problems</a></li>
+      <li><a href="#sounds">Change the sounds</a></li>
+      <li><a href="#settings">Settings</a></li>
+      <li><a href="#power">Power &amp; Bluetooth</a></li>
+      <li><a href="#firmware">Firmware</a></li>
+      <li><a href="#specs">Specs</a></li>
+      <li><a href="#models">Models &amp; what’s new</a></li>
+      <li><a href="#warranty">Warranty &amp; help</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <div class="prose">
+      <p class="eyebrow">User guide · V05</p>
+      <h1>Disc Dog Deck</h1>
+      <p class="lede">A push-button timer for disc dog competitions. Press a key and the timer plays through your PA. No app, no phone, no menus.</p>
+      <p class="small muted" style="margin-top:-.75rem">Covers V05 REV1, an edition of 5. V05 REV2, in development, will have low-profile keys.</p>
+    </div>
+
+    <!-- ============================================ -->
+    <div class="buybox">
+      <div>
+        <b>Get a Disc Dog Deck</b>
+        <span>Available on Etsy.</span>
+      </div>
+      <a class="download" href="https://www.etsy.com/listing/4387106969/disc-dog-deck">Buy on Etsy →</a>
+    </div>
+
+    <section id="start">
+      <div class="prose">
+        <h2>Quick start</h2>
+      </div>
+      <ol class="steps">
+        <li><b>Power it</b>Plug a USB-C cable into the Deck from the included charger or any USB power bank.</li>
+        <li><b>Connect sound</b>Run the included 3.5 mm aux cable to your PA, speaker or a Bluetooth transmitter.</li>
+        <li><b>Press a timer</b>It plays right away. Other timer keys are locked until it ends.</li>
+        <li><b>Stop or pause</b><kbd>■</kbd> stops at once. <kbd>▶❚❚</kbd> pauses and resumes.</li>
+      </ol>
+      <div class="prose">
+        <div class="callout warn" role="note"><span class="ic" aria-hidden="true">☂</span>
+          <p><b>Not waterproof.</b> Keep the Deck covered at events. A spare disc upside down over it works well.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <section id="buttons">
+      <div class="prose">
+        <h2>Buttons</h2>
+        <p>While a timer plays, the <b>leaping dog</b> light (left, between the key groups) shows its colour. The <b>sitting dog</b> light (right) blinks red/orange while paused.</p>
+      </div>
+
+      <div class="table-wrap">
+          <table>
+            <thead><tr><th>Key</th><th>Light</th><th>Plays</th></tr></thead>
+            <tbody>
+              <tr><td>15</td><td><span class="dot" style="background:#80c800"></span>Lime green</td><td><code>15s.mp3</code></td></tr>
+              <tr><td>60</td><td><span class="dot" style="background:#00c000"></span>Green</td><td><code>60s.mp3</code></td></tr>
+              <tr><td>75</td><td><span class="dot" style="background:#1d4ed8"></span>Blue</td><td><code>75s.mp3</code></td></tr>
+              <tr><td>90</td><td><span class="dot" style="background:#ffaa00"></span>Yellow</td><td><code>90s.mp3</code></td></tr>
+              <tr><td>105</td><td><span class="dot" style="background:#c80037"></span>Deep pink</td><td><code>105s.mp3</code></td></tr>
+              <tr><td>120</td><td><span class="dot" style="background:#ffd2b4"></span>Warm white</td><td><code>120s.mp3</code></td></tr>
+              <tr><td>135</td><td><span class="dot" style="background:#00e5e5"></span>Cyan</td><td><code>135s.mp3</code></td></tr>
+              <tr><td>Boom</td><td><span class="dot" style="background:#ff40ff"></span>Pink</td><td><code>boom.mp3</code></td></tr>
+              <tr><td>Dice</td><td><span class="dot" style="background:#ffffff"></span>White</td><td>Random file from <code>aux/</code></td></tr>
+              <tr><td>Fireball</td><td><span class="dot" style="background:#e00000"></span>Red</td><td>Random file from <code>fireball/</code></td></tr>
+              <tr><td>Pause / play</td><td>Sitting dog blinks red/orange</td><td>—</td></tr>
+              <tr><td>Stop</td><td>Lights off</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+      <div class="prose">
+        <h3>Rules to remember</h3>
+        <div class="rules">
+          <div class="burst" aria-hidden="true">Keys are locked until timer is complete, or stop is pressed</div>
+          <ul>
+          <li><b>One timer at a time.</b> While a timer plays, the other timer keys do nothing. This stops accidental restarts.</li>
+          <li><b>Stop always works</b> while something is playing.</li>
+          <li><b>Pause only works while playing,</b> and resumes from the same spot.</li>
+        </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <section id="lights">
+      <div class="prose">
+        <h2>Lights &amp; problems</h2>
+        <p>What the lights mean, and what to do. Card problems fix themselves once the card is sorted. You never need to unplug the Deck.</p>
+
+        <div class="lights">
+          <div class="light"><div class="demo playing" aria-hidden="true"><i></i><i></i></div>
+            <div><b>Leaping dog lit in a colour</b><p>A timer is playing. The colour tells you which one (see <a href="#buttons">Buttons</a>).</p></div></div>
+          <div class="light"><div class="demo pausing" aria-hidden="true"><i></i><i></i></div>
+            <div><b>Sitting dog blinking red/orange</b><p>Paused. Press <kbd>▶❚❚</kbd> to carry on or <kbd>■</kbd> to stop.</p></div></div>
+          <div class="light"><div class="demo amber" aria-hidden="true"><i></i><i></i></div>
+            <div><b>Both lights slowly pulsing amber</b><p>No card, or the card can’t be read. Push the card in until it clicks. The Deck checks every 2 seconds and recovers on its own. Still pulsing? <a href="#format">Reformat the card</a>.</p></div></div>
+          <div class="light"><div class="demo redfast" aria-hidden="true"><i></i><i></i></div>
+            <div><b>Both lights blink red quickly after a press</b><p>That key’s sound file is missing, or its random folder is empty. Check the names against the <a href="#sounds">card layout</a>.</p></div></div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Problem</th><th>Check</th></tr></thead>
+            <tbody>
+              <tr><td>No lights, no sound</td><td>USB-C cable and power source. The power light on the board should be on whenever the Deck has power.</td></tr>
+              <tr><td>Lights work, no sound</td><td>Aux cable, the PA or transmitter input, and its volume. The Deck has no volume control of its own.</td></tr>
+              <tr><td>Card pulled mid-timer</td><td>Playback stops and the amber pulse starts. Put the card back.</td></tr>
+              <tr><td>A key does nothing</td><td>Is another timer still playing? Press stop first.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <section id="sounds">
+      <div class="prose">
+        <h2>Change the sounds</h2>
+        <p>Every key plays the file with its name. To change a timer, replace that one file on the microSD card. Order and numbering don’t matter.</p>
+
+        <h3>Card layout</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>File or folder</th><th>Key</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td><code>15s.mp3</code></td><td>15</td><td>Timer</td></tr>
+              <tr><td><code>60s.mp3</code></td><td>60</td><td>Timer</td></tr>
+              <tr><td><code>75s.mp3</code></td><td>75</td><td>Timer</td></tr>
+              <tr><td><code>90s.mp3</code></td><td>90</td><td>Timer</td></tr>
+              <tr><td><code>105s.mp3</code></td><td>105</td><td>Timer</td></tr>
+              <tr><td><code>120s.mp3</code></td><td>120</td><td>Timer</td></tr>
+              <tr><td><code>135s.mp3</code></td><td>135</td><td>Timer</td></tr>
+              <tr><td><code>boom.mp3</code></td><td>Boom</td><td>—</td></tr>
+              <tr><td><code>fireball/</code> (folder)</td><td>Fireball</td><td>One file at random. Any file names, any number of files.</td></tr>
+              <tr><td><code>aux/</code> (folder)</td><td>Dice</td><td>One file at random. Any file names, any number of files.</td></tr>
+              <tr><td><code>fireball.mp3</code></td><td>Fireball</td><td>Only used when <code>FIREBALL_MODE=FIXED</code></td></tr>
+              <tr><td><code>aux.mp3</code></td><td>Dice</td><td>Only used when <code>AUX_MODE=FIXED</code></td></tr>
+              <tr><td><code>config.txt</code></td><td>—</td><td>Settings, see <a href="#config">below</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li>Everything goes at the top level of the card, except the files inside the two folders.</li>
+          <li>Any file can be <code>.wav</code> instead of <code>.mp3</code>. If both exist, the MP3 plays.</li>
+          <li>Upper or lower case doesn’t matter.</li>
+          <li>Hidden files (like the <code>._</code> files a Mac leaves behind) are ignored.</li>
+        </ul>
+
+        <h3>File format</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Format</th><th>Use</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td>MP3</td><td>44.1 or 48 kHz, constant bit rate, 128–192 kbps</td><td>About 10× smaller than WAV</td></tr>
+              <tr><td>WAV</td><td>16-bit PCM, 44.1 or 48 kHz, mono or stereo</td><td>About 11.5 MB per stereo minute; starts fastest</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted">MP3 and WAV can be mixed. Switching format between two cues adds a few milliseconds before the second starts.</p>
+
+        <h3 id="config">Random or fixed: <code>config.txt</code></h3>
+        <p>Choose whether Fireball and Dice pick a random file from their folder or always play the same one. Edit <code>config.txt</code> at the top of the card:</p>
+        <pre data-copy><code># RANDOM = random file from the folder (default)
+# FIXED  = always play fireball.mp3 / aux.mp3
+FIREBALL_MODE=RANDOM
+AUX_MODE=RANDOM</code></pre>
+        <p class="small muted">No <code>config.txt</code>? The Deck writes one with these defaults the first time it starts. A typo or missing line falls back to <code>RANDOM</code>.</p>
+
+        <h3 id="format">Formatting the card</h3>
+        <p>Use <b>FAT32</b> (or exFAT for cards over 32 GB). For the smoothest playback, pick a large allocation unit (32–64 KB) and copy all the files at once.</p>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <section id="settings">
+      <div class="prose">
+        <h2>Settings</h2>
+        <p>Hold <kbd>■</kbd> for 2 seconds, keep holding, then press:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Then press</th><th>Setting</th></tr></thead>
+            <tbody>
+              <tr><td><kbd>60</kbd></td><td>Lights full brightness (default)</td></tr>
+              <tr><td><kbd>75</kbd></td><td>Lights dim</td></tr>
+              <tr><td><kbd>90</kbd></td><td>Hidden Rainbow Disco Party Mode on/off: random colours while a timer plays</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted">Pressing stop also ends any timer that is playing. Settings reset when the Deck is unplugged. Fireball and dice modes live in <a href="#config"><code>config.txt</code></a>.</p>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <section id="power">
+      <div class="prose">
+        <h2>Power &amp; Bluetooth</h2>
+        <p>The Deck has <b>no built-in battery or Bluetooth</b>. That keeps it simple and affordable; plug in what you already have.</p>
+        <h3>Battery packs</h3>
+        <p>Most USB power banks work. Anker is a good choice. Examples: <a href="https://amzn.to/3Rni7mK">pack 1</a>, <a href="https://amzn.to/4f3jjpc">pack 2</a>. Battery life: <span class="soon">to be measured</span></p>
+        <h3>Wireless to the PA</h3>
+        <p>Any Bluetooth transmitter with a 3.5 mm aux input or plug works. They’re often sold as “airplane transmitters”. Examples: <a href="https://amzn.to/4wloV4D">transmitter 1</a>, <a href="https://amzn.to/42QvIFF">transmitter 2</a>.</p>
+        <p class="small muted">Example links are suggestions, not endorsements.</p>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <section id="firmware">
+      <div class="prose">
+        <h2>Firmware update</h2>
+        <p>Latest V05 firmware: <span class="soon">download link coming</span></p>
+        <ol>
+          <li>Open the Deck to reach the <b>BOOTSEL</b> button on the board. <span class="soon">steps coming</span></li>
+          <li>Unplug the Deck, then hold <b>BOOTSEL</b>.</li>
+          <li>Keep holding and connect the Deck to your computer with USB-C.</li>
+          <li>A drive called <code>RPI-RP2</code> appears. Let go of BOOTSEL.</li>
+          <li>Drag the <code>.uf2</code> file onto <code>RPI-RP2</code>. The Deck updates and restarts.</li>
+        </ol>
+        <div class="callout warn" role="note"><span class="ic" aria-hidden="true">⚠</span>
+          <p>Only use V05 firmware on a V05. V03 firmware won’t run on it, and V05 firmware won’t run on a V03.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <section id="specs">
+      <div class="prose"><h2>Specs</h2></div>
+      <div class="specs">
+        <div class="spec"><h3>Body</h3><dl>
+          <dt>Case</dt><dd>3D-printed PETG</dd>
+          <dt>Size</dt><dd><span class="soon">to be confirmed</span></dd>
+          <dt>Board</dt><dd>79 × 128 mm</dd>
+          <dt>Keys</dt><dd>12 MX-style mechanical (REV1)</dd>
+          <dt>Lights</dt><dd>2 RGB + power</dd>
+          <dt>Weather</dt><dd><b>Not</b> waterproof</dd>
+        </dl></div>
+        <div class="spec"><h3>Audio</h3><dl>
+          <dt>DAC</dt><dd>TI PCM5102A stereo (112 dB rated)</dd>
+          <dt>Output</dt><dd>3.5 mm TRS stereo</dd>
+          <dt>Files</dt><dd>MP3, 16-bit WAV</dd>
+          <dt>Rates</dt><dd>44.1 or 48 kHz</dd>
+        </dl></div>
+        <div class="spec"><h3>Card</h3><dl>
+          <dt>Slot</dt><dd>Push-push microSD</dd>
+          <dt>Format</dt><dd>FAT32 (exFAT over 32 GB)</dd>
+          <dt>Hot swap</dt><dd>Yes</dd>
+        </dl></div>
+        <div class="spec"><h3>Power &amp; electronics</h3><dl>
+          <dt>Input</dt><dd>USB-C, 5 V</dd>
+          <dt>Draw</dt><dd><span class="soon">to be measured</span></dd>
+          <dt>Chip</dt><dd>Raspberry Pi RP2040 at 200 MHz</dd>
+          <dt>Flash</dt><dd>2 MB</dd>
+          <dt>Firmware</dt><dd><code>.uf2</code> via BOOTSEL</dd>
+          <dt>Random</dt><dd>Hardware RNG, fresh each press</dd>
+        </dl></div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <section id="models">
+      <div class="prose">
+        <h2>Models &amp; what’s new</h2>
+        <h3>Which Deck do I have?</h3>
+        <p>Look at the microSD card. <b>V05</b> has files named after the keys (<code>60s.mp3</code>, a <code>fireball/</code> folder) and a <code>config.txt</code>. <b>V03</b> has numbered files (<code>001 60s.mp3</code>) and folders named <code>55</code> and <code>56</code>. <a href="v03.html">V03 guide →</a></p>
+
+        <h3>New in V05</h3>
+        <ul>
+          <li><b>Named sound files.</b> Replace one timer without recopying the card.</li>
+          <li><b>Any number of random sounds</b> in <code>fireball/</code> and <code>aux/</code>, with any names.</li>
+          <li><b>Settings on the card</b> (<code>config.txt</code>) instead of a switch inside the case.</li>
+          <li><b>Status lights</b> for card problems, and the card can be swapped while the Deck is on.</li>
+          <li><b>Push-push card slot</b> and <b>PETG case</b>, which is tougher and handles heat better than the earlier PLA.</li>
+          <li><b>New audio hardware:</b> a PCM5102A DAC driven directly by the RP2040, replacing the MP3 player module.</li>
+          <li>No more <code>dot_clean</code> on a Mac.</li>
+        </ul>
+
+        <h3>Model history</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Model</th><th>When</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td>V01 / V02</td><td>Before Oct 2025</td><td>Prototypes only.</td></tr>
+              <tr><td>V03 REV2</td><td>Oct 2025 – Jul 2026</td><td>First production Deck. Raspberry Pi Pico + DFPlayer MP3 module, PLA case.</td></tr>
+              <tr><td>V03 REV3</td><td>Jul 2026</td><td>Edition of 5. Same as REV2, plus extra USB power filtering.</td></tr>
+              <tr><td>V04</td><td>Aug 2026</td><td>Prototype only.</td></tr>
+              <tr><td>V05 REV1</td><td>Dec 2026 –</td><td>Current. Edition of 5. RP2040 on the board, PCM5102A DAC, PETG case.</td></tr>
+              <tr><td>V05 REV2</td><td>Upcoming</td><td>Low-profile keys.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure>
+          <img src="images/prototypes-v01-v02.jpg" alt="Two early Disc Dog Deck prototypes side by side: a teal one with six fireball keys and a copper one close to the final layout" loading="lazy">
+          <figcaption>Prototypes of the V01 and V02 Decks.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <section id="warranty">
+      <div class="prose">
+        <h2>Warranty &amp; help</h2>
+        <p><b>One-year warranty</b> against manufacturing defects from the date of purchase, with proof of purchase. It transfers to a new owner within that year.</p>
+        <p>Not covered: misuse or unauthorised changes to the hardware or firmware. Misuse includes, but isn’t limited to, excessive force, extreme heat or moisture, an improper power supply, and problems caused by third-party products. Disc Dog Deck decides what counts as misuse.</p>
+        <p>Accidental damage and out-of-warranty problems can always be repaired at a reasonable cost.</p>
+        <div class="callout tip" role="note"><span class="ic" aria-hidden="true">✉</span>
+          <p><b>Warranty claims, repairs and questions:</b> <a href="mailto:spin.eves.89@icloud.com">spin.eves.89@icloud.com</a></p>
+        </div>
+        <details>
+          <summary style="cursor:pointer;font-weight:600">Guide updates</summary>
+          <ul class="small" style="margin-top:.5rem">
+            <li><b>16 Dec 2026:</b> First V05 guide.</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="inner">
+    <span>Disc Dog Deck</span>
+    <a href="https://www.etsy.com/listing/4387106969/disc-dog-deck">Buy on Etsy</a>
+    <a href="mailto:spin.eves.89@icloud.com">Contact</a>
+    <a href="v03.html">V03 guide</a>
+  </div>
+</footer>
+
+<script src="guide.js"></script>
+</body>
+</html>
