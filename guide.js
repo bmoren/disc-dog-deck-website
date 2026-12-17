@@ -10,6 +10,17 @@
     const narrow = window.matchMedia('(max-width: 900px)');
     const visible = new Map();
     let currentId = null;
+    // Wait until the page has stopped moving before sliding the bar:
+    // phones interrupt a page's momentum scroll if another scroller moves mid-swipe.
+    let idle;
+    const slideBar = () => {
+      const a = toc && toc.querySelector('a.active');
+      if (!a) return;
+      const left = a.offsetLeft - (toc.clientWidth - a.offsetWidth) / 2;
+      if (Math.abs(toc.scrollLeft - left) > 4) toc.scrollLeft = Math.max(0, left);
+    };
+    const slideBarSoon = () => { clearTimeout(idle); idle = setTimeout(slideBar, 250); };
+    window.addEventListener('scroll', () => { if (idle) slideBarSoon(); }, { passive: true });
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => visible.set(en.target.id, en.isIntersecting));
       const current = targets.find((t) => visible.get(t.id));
@@ -20,11 +31,8 @@
         a.classList.toggle('active', on);
         // On phones the contents is a sideways tab bar: slide only the bar
         // so the active tab shows. Never move the page itself.
-        if (on && narrow.matches && toc) {
-          const left = a.offsetLeft - (toc.clientWidth - a.offsetWidth) / 2;
-          toc.scrollTo({ left: Math.max(0, left), behavior: 'auto' });
-        }
       });
+      if (narrow.matches) slideBarSoon();
     }, { rootMargin: '-20% 0px -70% 0px' });
     targets.forEach((t) => io.observe(t));
   }
