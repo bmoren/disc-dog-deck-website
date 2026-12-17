@@ -32,3 +32,12 @@ life, the V05 firmware download, and the steps to reach BOOTSEL. There is no V05
 
 - V03: ported from the Google Doc manual (revision of 8 Mar 2026).
 - V05: written from the DiscDogDeckBrainV5 firmware, its SDCARD-LAYOUT.md, and the DDDv5 schematic/PCB.
+
+## Cache busting
+
+The pages load `guide.css?v=…` and `guide.js?v=…`. After changing either file, update the tag so phones fetch the new copy:
+
+```sh
+v=$(cat guide.css guide.js | shasum | cut -c1-8)
+sed -i '' -E "s#guide\.(css|js)\?v=[0-9a-f]+#guide.\1?v=$v#g" index.html v03.html
+```
