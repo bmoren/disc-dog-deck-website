@@ -6,16 +6,23 @@
   const links = [...document.querySelectorAll('.toc a[href^="#"]')];
   const targets = links.map((a) => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
   if ('IntersectionObserver' in window && targets.length) {
+    const toc = document.querySelector('.toc');
+    const narrow = window.matchMedia('(max-width: 900px)');
     const visible = new Map();
+    let currentId = null;
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => visible.set(en.target.id, en.isIntersecting));
       const current = targets.find((t) => visible.get(t.id));
-      if (!current) return;
+      if (!current || current.id === currentId) return;
+      currentId = current.id;
       links.forEach((a) => {
         const on = a.getAttribute('href') === '#' + current.id;
         a.classList.toggle('active', on);
-        if (on && window.matchMedia('(max-width: 900px)').matches) {
-          a.scrollIntoView({ block: 'nearest', inline: 'center' });
+        // On phones the contents is a sideways tab bar: slide only the bar
+        // so the active tab shows. Never move the page itself.
+        if (on && narrow.matches && toc) {
+          const left = a.offsetLeft - (toc.clientWidth - a.offsetWidth) / 2;
+          toc.scrollTo({ left: Math.max(0, left), behavior: 'auto' });
         }
       });
     }, { rootMargin: '-20% 0px -70% 0px' });
