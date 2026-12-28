@@ -70,7 +70,7 @@
       </ol>
       <div class="prose">
         <div class="callout warn" role="note"><span class="ic" aria-hidden="true">☂</span>
-          <p><b>Not waterproof.</b> Keep the Deck covered at events. A spare disc placed over it as a temporary cover works well.<br><span class="note">The circuit board is conformal-coated (REV2) to protect it against humidity, condensation and corrosion. That helps in damp conditions, but it doesn’t make the Deck rainproof.</span></p>
+          <p><b>Not waterproof.</b> Keep the Deck covered at events. A spare disc placed over it as a temporary cover works well.<br><span class="note">The circuit board is conformal-coated (REV2) to protect it against humidity, condensation and corrosion. That helps in damp conditions, but it doesn’t make the Deck rainproof. REV1 boards aren’t coated.</span></p>
         </div>
       </div>
     </section>
@@ -187,7 +187,7 @@
               <tr><td><code>105s.mp3</code></td><td>105</td><td>Timer</td></tr>
               <tr><td><code>120s.mp3</code></td><td>120</td><td>Timer</td></tr>
               <tr><td><code>135s.mp3</code></td><td>135</td><td>Timer</td></tr>
-              <tr><td><code>boom.mp3</code></td><td>Boom</td><td>—</td></tr>
+              <tr><td><code>boom.mp3</code></td><td>Boom</td><td>Timer for UpDog Boom: 60 seconds, starts with “Tick, Tick, Boom”</td></tr>
               <tr><td><code>fireball/</code> (folder)</td><td>Fireball</td><td>One file at random. Any file names, any number of files.</td></tr>
               <tr><td><code>aux/</code> (folder)</td><td>Dice</td><td>One file at random. Any file names, any number of files.</td></tr>
               <tr><td><code>fireball.mp3</code></td><td>Fireball</td><td>Only used when <code>FIREBALL_MODE=FIXED</code></td></tr>
@@ -318,6 +318,7 @@ STOPWATCH=FALSE</code></pre>
           <li>Press <kbd>60</kbd>. The 60-second timer plays as usual.</li>
           <li>When the team finishes, press <kbd>■</kbd>. The timer stops and the Deck says the time since “Go” twice, like “twenty-three point four seven seconds”.</li>
           <li>Press <kbd>■</kbd> again to cut the readout short.</li>
+          <li>To hear the last time again, tap <kbd>■</kbd> while nothing is playing. It works after the Deck has been unplugged, too.</li>
         </ol>
         <ul>
           <li><kbd>▶❚❚</kbd> still works during a run, and paused time isn’t counted.</li>
@@ -476,7 +477,7 @@ STOPWATCH=FALSE</code></pre>
           <dt>Size</dt><dd><span class="soon">to be confirmed</span></dd>
           <dt>Keys</dt><dd>12 Gateron KS-33 low-profile, each with an RGB light (REV1: MX-style, no key lights)</dd>
           <dt>Lights</dt><dd>12 key + 2 status RGB + power</dd>
-          <dt>Weather</dt><dd><b>Not</b> waterproof; conformal-coated board (REV2)</dd>
+          <dt>Weather</dt><dd><b>Not</b> waterproof; conformal-coated board (REV2; REV1 not coated)</dd>
         </dl></div>
         <div class="spec"><h3>Audio</h3><dl>
           <dt>DAC</dt><dd>TI PCM5100A stereo (REV1: PCM5102A)</dd>
@@ -492,6 +493,7 @@ STOPWATCH=FALSE</code></pre>
         <div class="spec"><h3>Power &amp; electronics</h3><dl>
           <dt>Input</dt><dd>USB-C, 5 V</dd>
           <dt>Draw</dt><dd><span class="soon">to be measured</span></dd>
+          <dt>Board</dt><dd>77.5 × 129 mm (REV2)</dd>
           <dt>Chip</dt><dd>Raspberry Pi RP2040 at 200 MHz</dd>
           <dt>Flash</dt><dd>2 MB</dd>
           <dt>Firmware</dt><dd><code>.uf2</code> from the microSD card or over USB</dd>
@@ -562,6 +564,7 @@ STOPWATCH=FALSE</code></pre>
         <details>
           <summary style="cursor:pointer;font-weight:600">Guide updates</summary>
           <ul class="small" style="margin-top:.5rem">
+            <li><b>28 Dec 2026:</b> Stopwatch mode: tap stop to hear the last time again. Board size added.</li>
             <li><b>28 Dec 2026:</b> Firmware updates from the microSD card or over USB, without opening the Deck.</li>
             <li><b>28 Dec 2026:</b> Stopwatch mode added; brightness settings removed.</li>
             <li><b>28 Dec 2026:</b> Updated for REV2: key lights, timer banks, new settings, opening the Deck.</li>
