@@ -30,6 +30,7 @@
       <li><a href="#lights">Lights &amp; problems</a></li>
       <li><a href="#sounds">Change the sounds</a></li>
       <li><a href="#banks">Timer banks</a></li>
+      <li><a href="#stopwatch">Stopwatch mode</a></li>
       <li><a href="#settings">Settings</a></li>
       <li><a href="#power">Power &amp; Bluetooth</a></li>
       <li><a href="#open">Opening the Deck</a></li>
@@ -146,6 +147,7 @@
               <tr><td>No card or unreadable card</td><td>Every key pulses amber</td></tr>
               <tr><td>Switching timer bank</td><td>The keys the bank changes light in its colour for 1.5 s. All white: back to the default. All red: no <code>banks</code> folder on the card.</td></tr>
               <tr><td>Power-up</td><td>A rainbow sweeps down the keys and back, then they flash and fade (about 2 s)</td></tr>
+              <tr><td>Stopwatch mode on or off</td><td>The 60 key flashes green (on) or red (off). While stopwatch mode is on, the 60 key glows dim green whenever the Deck is idle.</td></tr>
               <tr><td>Idle or stopped</td><td>Off</td></tr>
             </tbody>
           </table>
@@ -178,7 +180,7 @@
             <thead><tr><th>File or folder</th><th>Key</th><th>Notes</th></tr></thead>
             <tbody>
               <tr><td><code>15s.mp3</code></td><td>15</td><td>Timer</td></tr>
-              <tr><td><code>60s.mp3</code></td><td>60</td><td>Timer</td></tr>
+              <tr><td><code>60s.mp3</code></td><td>60</td><td>Timer. For <a href="#stopwatch">stopwatch mode</a>, name it like <code>60s_go2.66.mp3</code></td></tr>
               <tr><td><code>75s.mp3</code></td><td>75</td><td>Timer</td></tr>
               <tr><td><code>90s.mp3</code></td><td>90</td><td>Timer</td></tr>
               <tr><td><code>105s.mp3</code></td><td>105</td><td>Timer</td></tr>
@@ -190,7 +192,9 @@
               <tr><td><code>fireball.mp3</code></td><td>Fireball</td><td>Only used when <code>FIREBALL_MODE=FIXED</code></td></tr>
               <tr><td><code>aux.mp3</code></td><td>Dice</td><td>Only used when <code>AUX_MODE=FIXED</code></td></tr>
               <tr><td><code>banks/</code> (folder)</td><td>Timers</td><td>Optional. Other organisations’ timer sounds, see <a href="#banks">Timer banks</a></td></tr>
+              <tr><td><code>voice/</code> (folder)</td><td>—</td><td>Spoken numbers for <a href="#stopwatch">stopwatch mode</a></td></tr>
               <tr><td><code>config.txt</code></td><td>—</td><td>Settings, see <a href="#config">below</a></td></tr>
+              <tr><td><code>times.csv</code>, <code>session.txt</code></td><td>—</td><td>Written by the Deck in stopwatch mode. Leave them, or delete them to start a fresh log.</td></tr>
             </tbody>
           </table>
         </div>
@@ -224,6 +228,7 @@
               <tr><td><code>KEY_LEDS</code></td><td><code>TRUE</code>: key lights on</td><td><code>FALSE</code>: key lights off</td></tr>
               <tr><td><code>STARTUP_ANIM</code></td><td><code>TRUE</code>: light show at power-up</td><td><code>FALSE</code>: skip it</td></tr>
               <tr><td><code>DEFAULT_BANK</code></td><td><code>DEFAULT</code>: the files at the top of the card</td><td>A bank folder name, like <code>ufo</code></td></tr>
+              <tr><td><code>STOPWATCH</code></td><td><code>FALSE</code>: off at power-up</td><td><code>TRUE</code>: <a href="#stopwatch">stopwatch mode</a> on at power-up</td></tr>
             </tbody>
           </table>
         </div>
@@ -232,7 +237,8 @@ FIREBALL_MODE=RANDOM
 AUX_MODE=RANDOM
 KEY_LEDS=TRUE
 STARTUP_ANIM=TRUE
-DEFAULT_BANK=DEFAULT</code></pre>
+DEFAULT_BANK=DEFAULT
+STOPWATCH=FALSE</code></pre>
         <ul>
           <li>One setting per line. Lines starting with <code>#</code> are notes and are ignored. Don’t put a note after a setting on the same line.</li>
           <li>Upper or lower case doesn’t matter. <code>ON</code>/<code>OFF</code>, <code>YES</code>/<code>NO</code> and <code>1</code>/<code>0</code> also work for <code>TRUE</code>/<code>FALSE</code>.</li>
@@ -300,6 +306,61 @@ DEFAULT_BANK=DEFAULT</code></pre>
     </section>
 
     <!-- ============================================ -->
+    <section id="stopwatch">
+      <div class="prose">
+        <h2>Stopwatch mode</h2>
+        <p>For timed games like UpDog Time Warp, Skyhoundz TimeTrial and Speed Retrieve. The <kbd>60</kbd> key becomes a stopwatch, and the Deck reads out the time.</p>
+
+        <h3>Use it</h3>
+        <ol>
+          <li>Turn stopwatch mode on: hold <kbd>■</kbd> for 2 seconds, keep holding, and press <kbd>60</kbd>. The 60 key flashes green. (Red means you just turned it off.)</li>
+          <li>Press <kbd>60</kbd>. The 60-second timer plays as usual.</li>
+          <li>When the team finishes, press <kbd>■</kbd>. The timer stops and the Deck says the time since “Go” twice, like “twenty-three point four seven seconds”.</li>
+          <li>Press <kbd>■</kbd> again to cut the readout short.</li>
+        </ol>
+        <ul>
+          <li><kbd>▶❚❚</kbd> still works during a run, and paused time isn’t counted.</li>
+          <li>Stop before “Go” is a false start: nothing is said.</li>
+          <li>If the timer runs out, or stop comes at 60.00 or later, nothing is said.</li>
+          <li>You can only switch the mode on or off while nothing is playing. While it’s on, the 60 key glows dim green when the Deck is idle.</li>
+          <li>The Deck starts with stopwatch mode off. To have it on at power-up, set <code>STOPWATCH=TRUE</code> in <a href="#config"><code>config.txt</code></a>.</li>
+        </ul>
+
+        <h3>Mark where “Go” is</h3>
+        <p>The Deck needs to know when “Go” is said in the 60 timer file. Put the time, in seconds, in the file name after <code>_go</code>:</p>
+        <pre><code>60s_go2.66.mp3</code></pre>
+        <p>Here “Go” is 2.66 seconds into the file. To find the time, open the file in any audio editor and note where “Go” starts. A plain <code>60s.mp3</code> still plays normally, but it isn’t timed. This works in the default set and in every <a href="#banks">timer bank</a>.</p>
+
+        <h3>Voice clips</h3>
+        <p>The readout is built from short clips in a <code>voice</code> folder at the top of the card, as <code>.mp3</code> or <code>.wav</code>:</p>
+        <pre><code>voice/
+  0  1  2 … 19
+  20  30  40  50  60
+  point
+  seconds</code></pre>
+        <p>Voice clip pack: <span class="soon">download coming</span></p>
+
+        <h3>Times log</h3>
+        <p>Every timed run is added to <code>times.csv</code> on the card. Open it in a spreadsheet.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Column</th><th>Meaning</th></tr></thead>
+            <tbody>
+              <tr><td><code>session</code></td><td>Goes up by one each time the Deck is plugged in</td></tr>
+              <tr><td><code>run</code></td><td>Run number within that session</td></tr>
+              <tr><td><code>uptime</code></td><td>Time since the Deck was plugged in (it has no clock)</td></tr>
+              <tr><td><code>bank</code></td><td>The <a href="#banks">timer bank</a> in use</td></tr>
+              <tr><td><code>file</code>, <code>go_s</code></td><td>The 60 file that played, and where its “Go” is</td></tr>
+              <tr><td><code>elapsed_s</code></td><td>The time, in seconds</td></tr>
+              <tr><td><code>result</code></td><td><code>stopped</code> (time spoken), <code>expired</code> (ran out) or <code>falsestart</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted">Each run is saved straight away, so pulling the card loses at most one line.</p>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
     <section id="settings">
       <div class="prose">
         <h2>Settings</h2>
@@ -308,14 +369,13 @@ DEFAULT_BANK=DEFAULT</code></pre>
           <table>
             <thead><tr><th>Then press</th><th>Setting</th></tr></thead>
             <tbody>
-              <tr><td><kbd>60</kbd></td><td>Lights full brightness (default)</td></tr>
-              <tr><td><kbd>75</kbd></td><td>Lights dim</td></tr>
+              <tr><td><kbd>60</kbd></td><td><a href="#stopwatch">Stopwatch mode</a> on/off (only while nothing is playing)</td></tr>
               <tr><td><kbd>90</kbd></td><td>Hidden Rainbow Disco Party Mode on/off: random colours while a timer plays</td></tr>
               <tr><td><kbd>▶❚❚</kbd></td><td>Next <a href="#banks">timer bank</a> (only while nothing is playing)</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="small muted">Pressing stop also ends any timer that is playing. Brightness applies to all the lights, key lights included. These settings reset when the Deck is unplugged. Everything else lives in <a href="#config"><code>config.txt</code></a>.</p>
+        <p class="small muted">Pressing stop also ends any timer that is playing. These settings reset when the Deck is unplugged. Everything else lives in <a href="#config"><code>config.txt</code></a>.</p>
       </div>
     </section>
 
@@ -427,6 +487,7 @@ DEFAULT_BANK=DEFAULT</code></pre>
         <ul>
           <li><b>Low-profile keys with a light under each</b> (REV2).</li>
           <li><b>Timer banks:</b> switch between organisations’ timer files at the field.</li>
+          <li><b>Stopwatch mode:</b> stop the 60 timer and the Deck reads out the time, and logs it.</li>
           <li><b>Named sound files.</b> Replace one timer without recopying the card.</li>
           <li><b>Any number of random sounds</b> in <code>fireball/</code> and <code>aux/</code>, with any names.</li>
           <li><b>Settings on the card</b> (<code>config.txt</code>) instead of a switch inside the case, and <b>firmware updates</b> that add features.</li>
@@ -476,6 +537,7 @@ DEFAULT_BANK=DEFAULT</code></pre>
         <details>
           <summary style="cursor:pointer;font-weight:600">Guide updates</summary>
           <ul class="small" style="margin-top:.5rem">
+            <li><b>28 Dec 2026:</b> Stopwatch mode added; brightness settings removed.</li>
             <li><b>28 Dec 2026:</b> Updated for REV2: key lights, timer banks, new settings, opening the Deck.</li>
             <li><b>16 Dec 2026:</b> First V05 guide.</li>
           </ul>
