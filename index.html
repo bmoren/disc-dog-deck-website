@@ -145,7 +145,7 @@
               <tr><td>Paused</td><td>The pause key blinks red/orange</td></tr>
               <tr><td>Missing file or empty folder</td><td>The key you pressed flashes red</td></tr>
               <tr><td>No card or unreadable card</td><td>Every key pulses amber</td></tr>
-              <tr><td>Switching timer bank</td><td>The keys the bank changes light in its colour for 1.5 s. All white: back to the default. All red: no <code>banks</code> folder on the card.</td></tr>
+              <tr><td>Switching timer bank</td><td>The keys the bank changes light in its colour for 1.5 s. All orange: back to the default. All red: no <code>banks</code> folder on the card.</td></tr>
               <tr><td>Power-up</td><td>A rainbow sweeps down the keys and back, then they flash and fade (about 2 s)</td></tr>
               <tr><td>Stopwatch mode on or off</td><td>The 60 key flashes green (on) or red (off). While stopwatch mode is on, the 60 key glows dim green whenever the Deck is idle.</td></tr>
               <tr><td>Firmware update from the card</td><td>Keys fill blue while it’s checked, then every light blinks green twice (installed) or red three times (refused). See <a href="#firmware">Firmware update</a>.</td></tr>
@@ -258,32 +258,53 @@ STOPWATCH=FALSE</code></pre>
         <h2>Timer banks</h2>
         <p>Organisations use different timer files. A <b>bank</b> is one organisation’s set of timer sounds, and you can switch between banks at the field. The files at the top of the card are the <b>default bank</b> (the UpDog set).</p>
 
+        <h3>Banks on the card</h3>
+        <p>The Deck’s card comes with the UpDog default and three more banks:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Bank</th><th>Colour</th><th>Keys it changes</th></tr></thead>
+            <tbody>
+              <tr><td>Default: UpDog</td><td><span class="dot" style="background:#ff4600"></span>Orange</td><td>All keys play the UpDog timers</td></tr>
+              <tr><td>K9 Frisbee Toss &amp; Fetch</td><td><span class="dot" style="background:#00e5e5"></span>Cyan</td><td><kbd>60</kbd> “Ready, Set, Go” · <kbd>90</kbd> League</td></tr>
+              <tr><td>UFO World Cup Series</td><td><span class="dot" style="background:#ff00ff"></span>Magenta</td><td><kbd>60</kbd> Throw &amp; Catch, fast “Ready, Set, Go” · <kbd>90</kbd> Freestyle · <kbd>120</kbd> Freestyle</td></tr>
+              <tr><td>USDDN</td><td><span class="dot" style="background:#1d4ed8"></span>Blue</td><td><kbd>90</kbd> Toss &amp; Fetch, “Time begins” · <kbd>120</kbd> Freestyle</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Every other key keeps its UpDog timer. Both bank <kbd>60</kbd> timers work with <a href="#stopwatch">stopwatch mode</a>.</p>
+
+        <h3>Timer credits</h3>
+        <p>The default bank’s timers are by the <a href="https://updogchallenge.com/">UpDog Challenge</a>. The timers in the other banks are by <a href="https://discdoguniversity.com/">Disc Dog University</a> and Jeff Scheetz (<a href="https://www.kcdiscdogs.com/">KC Disc Dogs</a>). All are used with permission, for the Disc Dog Deck only: please don’t share or reuse the timer files outside the Deck.</p>
+
         <h3>Set up banks</h3>
         <ol>
           <li>Make a folder called <code>banks</code> at the top of the card.</li>
-          <li>Inside it, make one folder per organisation, like <code>ufo</code> or <code>usddn</code>.</li>
+          <li>Inside it, make one folder per organisation, like <code>2-ufo</code> or <code>3-usddn</code>.</li>
           <li>Put in only the files that organisation does differently, named like the top-level files. Banks can replace the seven timer keys (15–135) and Boom.</li>
         </ol>
         <pre><code>banks/
-  ufo/
-    60s.mp3
+  1-tossfetch/
+    60s_go2.18.mp3
+    90s.mp3
+  2-ufo/
+    60s_go1.11.mp3
     90s.mp3
     120s.mp3
-  usddn/
+  3-usddn/
     90s.mp3
     120s.mp3</code></pre>
         <ul>
           <li>A key with no file in the bank plays its normal file. So a key always means the same length; only the timer file changes.</li>
           <li><b>Fireball and Dice ignore banks.</b> They always play from the top of the card: a random file from <code>fireball/</code> or <code>aux/</code>, or <code>fireball.mp3</code> / <code>aux.mp3</code> in <a href="#config">FIXED mode</a>. Don’t put them in a bank folder.</li>
           <li>Up to 8 banks, with folder names up to 15 characters.</li>
-          <li>Banks come in alphabetical order. To choose the order, start the names with a number: <code>1-ufo</code>, <code>2-usddn</code>.</li>
+          <li>Banks come in alphabetical order. To choose the order, start the names with a number: <code>1-tossfetch</code>, <code>2-ufo</code>.</li>
         </ul>
 
         <h3>Switch banks</h3>
         <p>Hold <kbd>■</kbd> for 2 seconds, keep holding, and press <kbd>▶❚❚</kbd>. Each press steps to the next bank: default → first bank → … → last bank → default.</p>
         <ul>
           <li>Only works while nothing is playing.</li>
-          <li>For 1.5 s, the keys the new bank changes light up in its colour. All keys white means you’re back on the default.</li>
+          <li>For 1.5 s, the keys the new bank changes light up in its colour. All keys orange means you’re back on the default.</li>
           <li>While a bank other than the default is selected, the leaping dog light glows dim in the bank’s colour.</li>
           <li>The Deck starts in the default bank each time it’s plugged in. To start in another bank, set <code>DEFAULT_BANK</code> in <a href="#config"><code>config.txt</code></a>.</li>
         </ul>
@@ -291,7 +312,7 @@ STOPWATCH=FALSE</code></pre>
           <table>
             <thead><tr><th>Bank</th><th>Colour</th></tr></thead>
             <tbody>
-              <tr><td>Default</td><td><span class="dot" style="background:#ffffff"></span>White</td></tr>
+              <tr><td>Default (UpDog)</td><td><span class="dot" style="background:#ff4600"></span>Orange</td></tr>
               <tr><td>1st</td><td><span class="dot" style="background:#00e5e5"></span>Cyan</td></tr>
               <tr><td>2nd</td><td><span class="dot" style="background:#ff00ff"></span>Magenta</td></tr>
               <tr><td>3rd</td><td><span class="dot" style="background:#1d4ed8"></span>Blue</td></tr>
@@ -564,6 +585,7 @@ STOPWATCH=FALSE</code></pre>
         <details>
           <summary style="cursor:pointer;font-weight:600">Guide updates</summary>
           <ul class="small" style="margin-top:.5rem">
+            <li><b>28 Dec 2026:</b> Banks on the card (Toss &amp; Fetch, UFO, USDDN), timer credits; the default bank’s colour is now orange.</li>
             <li><b>28 Dec 2026:</b> Stopwatch mode: tap stop to hear the last time again. Board size added.</li>
             <li><b>28 Dec 2026:</b> Firmware updates from the microSD card or over USB, without opening the Deck.</li>
             <li><b>28 Dec 2026:</b> Stopwatch mode added; brightness settings removed.</li>
