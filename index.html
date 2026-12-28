@@ -148,6 +148,7 @@
               <tr><td>Switching timer bank</td><td>The keys the bank changes light in its colour for 1.5 s. All white: back to the default. All red: no <code>banks</code> folder on the card.</td></tr>
               <tr><td>Power-up</td><td>A rainbow sweeps down the keys and back, then they flash and fade (about 2 s)</td></tr>
               <tr><td>Stopwatch mode on or off</td><td>The 60 key flashes green (on) or red (off). While stopwatch mode is on, the 60 key glows dim green whenever the Deck is idle.</td></tr>
+              <tr><td>Firmware update from the card</td><td>Keys fill blue while it’s checked, then every light blinks green twice (installed) or red three times (refused). See <a href="#firmware">Firmware update</a>.</td></tr>
               <tr><td>Idle or stopped</td><td>Off</td></tr>
             </tbody>
           </table>
@@ -396,7 +397,7 @@ STOPWATCH=FALSE</code></pre>
     <section id="open">
       <div class="prose">
         <h2>Opening the Deck</h2>
-        <p>You only need to open the Deck for a firmware update. The cover is held on by five <b>M2 plastite screws</b> (screws that cut their own thread in plastic). There are no screws on the underside.</p>
+        <p>You shouldn’t need to open the Deck: <a href="#firmware">firmware updates</a> go through the microSD card or USB. If you do, the cover is held on by five <b>M2 plastite screws</b> (screws that cut their own thread in plastic). There are no screws on the underside.</p>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Holes</th><th>Screw</th><th>How many</th></tr></thead>
@@ -429,15 +430,32 @@ STOPWATCH=FALSE</code></pre>
         <h2>Firmware update</h2>
         <p>Firmware updates add features and fixes. Key lights, timer banks and the newer <code>config.txt</code> settings all came this way. Your card, sounds and <code>config.txt</code> stay as they are; new settings start at their defaults.</p>
         <p>Latest V05 firmware: <span class="soon">download link coming</span></p>
+        <p>There’s no need to open the Deck. Both ways below use the same <code>.uf2</code> file.</p>
+
+        <h3>From the microSD card (easiest)</h3>
         <ol>
-          <li><a href="#open">Open the Deck</a> to reach the <b>BOOTSEL</b> button on the board. <span class="soon">button location coming</span></li>
-          <li>Unplug the Deck, then hold <b>BOOTSEL</b>.</li>
-          <li>Keep holding and connect the Deck to your computer with USB-C.</li>
-          <li>A drive called <code>RPI-RP2</code> appears. Let go of BOOTSEL.</li>
+          <li>Copy the <code>.uf2</code> file to the top of the card and rename it <code>firmware.uf2</code>.</li>
+          <li>Put the card in the Deck and plug it in.</li>
+          <li>The keys fill up blue, top to bottom, while the file is checked (a few seconds).</li>
+          <li>Every light blinks <b>green</b> twice and the Deck restarts with the new firmware.</li>
+        </ol>
+        <p>The Deck renames the file to <code>firmware-installed.uf2</code>, so it only installs once. Your sounds and <code>config.txt</code> aren’t touched.</p>
+        <p><b>Blinked red three times?</b> The file was refused and the Deck kept its old firmware. The file is renamed <code>firmware-rejected.uf2</code>. Download it again, check it’s the 2027 (V05) firmware, and make sure the card isn’t locked.</p>
+
+        <h3>Over USB</h3>
+        <ol>
+          <li>Hold <kbd>■</kbd> and <kbd>Boom</kbd> together.</li>
+          <li>Keep holding and connect the Deck to your computer with USB-C. Every light turns blue.</li>
+          <li>A drive called <code>RPI-RP2</code> appears. Let go of the keys.</li>
           <li>Drag the <code>.uf2</code> file onto <code>RPI-RP2</code>. The Deck updates and restarts.</li>
         </ol>
+
+        <h3>If neither works: BOOTSEL</h3>
+        <p>The <b>BOOTSEL</b> button on the board always works, even if the firmware is damaged. <a href="#open">Open the Deck</a>, hold BOOTSEL while connecting USB-C, then continue from step 3 of <i>Over USB</i>. <span class="soon">button location coming</span></p>
+        <p class="small muted"><b>REV1:</b> the first update to firmware with these features has to use BOOTSEL. After that, the card and USB methods work.</p>
+
         <div class="callout warn" role="note"><span class="ic" aria-hidden="true">⚠</span>
-          <p>Only use V05 firmware on a V05. V03 firmware won’t run on it, and V05 firmware won’t run on a V03.</p>
+          <p>Only use 2027 (V05) firmware. The card method refuses anything else, including 2025–2026 (V03) firmware. Over USB or BOOTSEL nothing checks, so double-check the file.</p>
         </div>
       </div>
     </section>
@@ -469,7 +487,7 @@ STOPWATCH=FALSE</code></pre>
           <dt>Draw</dt><dd><span class="soon">to be measured</span></dd>
           <dt>Chip</dt><dd>Raspberry Pi RP2040 at 200 MHz</dd>
           <dt>Flash</dt><dd>2 MB</dd>
-          <dt>Firmware</dt><dd><code>.uf2</code> via BOOTSEL</dd>
+          <dt>Firmware</dt><dd><code>.uf2</code> from the microSD card or over USB</dd>
           <dt>Random</dt><dd>Hardware RNG, fresh each press</dd>
         </dl></div>
       </div>
@@ -490,7 +508,7 @@ STOPWATCH=FALSE</code></pre>
           <li><b>Stopwatch mode:</b> stop the 60 timer and the Deck reads out the time, and logs it.</li>
           <li><b>Named sound files.</b> Replace one timer without recopying the card.</li>
           <li><b>Any number of random sounds</b> in <code>fireball/</code> and <code>aux/</code>, with any names.</li>
-          <li><b>Settings on the card</b> (<code>config.txt</code>) instead of a switch inside the case, and <b>firmware updates</b> that add features.</li>
+          <li><b>Settings on the card</b> (<code>config.txt</code>) instead of a switch inside the case, and <b>firmware updates from the card</b> that add features.</li>
           <li><b>Status lights</b> for card problems, and the card can be swapped while the Deck is on.</li>
           <li><b>Push-push card slot</b> and <b>PETG case</b>, which is tougher and handles heat better than the earlier PLA.</li>
           <li><b>New audio hardware:</b> a TI stereo DAC driven directly by the RP2040, replacing the MP3 player module.</li>
@@ -537,6 +555,7 @@ STOPWATCH=FALSE</code></pre>
         <details>
           <summary style="cursor:pointer;font-weight:600">Guide updates</summary>
           <ul class="small" style="margin-top:.5rem">
+            <li><b>28 Dec 2026:</b> Firmware updates from the microSD card or over USB, without opening the Deck.</li>
             <li><b>28 Dec 2026:</b> Stopwatch mode added; brightness settings removed.</li>
             <li><b>28 Dec 2026:</b> Updated for REV2: key lights, timer banks, new settings, opening the Deck.</li>
             <li><b>16 Dec 2026:</b> First V05 guide.</li>
