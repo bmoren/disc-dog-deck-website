@@ -176,6 +176,8 @@ main { min-width: 0; padding: 2rem 0 3.5rem; }
 }
 h1, h2, h3 { font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: .01em; }
 h1 { font-size: clamp(2.1rem, 5vw, 3rem); line-height: 1; margin: 0 0 .9rem; }
+/* the years are the user-facing model name */
+.h1-year { display: inline-block; background: var(--ink); color: var(--paper); padding: .08em .3em .04em; margin-left: .1em; white-space: nowrap; }
 .lede { font-size: 1.15rem; line-height: 1.55; margin: 0 0 1rem; }
 
 section { margin-top: 3rem; }
@@ -345,6 +347,7 @@ details > summary {
   50% { background: #ff8a00; box-shadow: 0 0 10px 3px #ff8a00; }
 }
 .playing i:first-child { background: #00c000; box-shadow: 0 0 10px 3px #00c000; }
+.bankglow i:first-child { background: #7ad9d9; box-shadow: 0 0 6px 1px #7ad9d9; }
 @media (prefers-reduced-motion: reduce) {
   .amber i { animation: none; background: #ffa000; }
   .redfast i { animation: none; background: #ff2020; }
@@ -404,6 +407,10 @@ pre code { border: 0; padding: 0; white-space: pre; }
 
 figure { margin: 1rem 0 1.5rem; border: 2px solid var(--ink); max-width: 380px; }
 figure img { display: block; width: 100%; height: auto; }
+.nowrap { white-space: nowrap; }
+.figrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; align-items: start; max-width: 780px; }
+.figrow figure { max-width: none; margin: 0; }
+.figrow img { aspect-ratio: 4 / 3; object-fit: cover; }
 figcaption { font-size: .88rem; color: var(--ink-2); padding: .45rem .6rem; border-top: 2px solid var(--ink); }
 
 /* ---------------- downloads ---------------- */

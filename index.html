@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Disc Dog Deck V05 · User guide</title>
-<meta name="description" content="How to use the Disc Dog Deck V05 competition timer: quick start, buttons, status lights, changing sounds, settings, firmware and specs.">
+<title>Disc Dog Deck (2026 onward) · User guide</title>
+<meta name="description" content="How to use the Disc Dog Deck competition timer (2026 onward, model V05): quick start, key lights, timer banks, changing sounds, settings, opening the Deck, firmware and specs.">
 <link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="guide.css?v=8cb00952">
+<link rel="stylesheet" href="guide.css?v=12c7b473">
 </head>
 <body>
 
@@ -14,8 +14,8 @@
   <div class="topbar-inner">
     <a class="brand" href="./"><img width="160" height="160" src="images/logo.jpg" alt=""><span>Disc Dog Deck</span></a>
     <nav class="model-switch" aria-label="Deck model">
-      <a href="./" aria-current="page">V05</a>
-      <a href="v03.html">V03 (2025–2026)</a>
+      <a href="./" aria-current="page">2026 onward</a>
+      <a href="v03.html">2025–2026</a>
     </nav>
     <a class="buy" href="https://www.etsy.com/listing/4387106969/disc-dog-deck">Buy</a>
   </div>
@@ -29,8 +29,10 @@
       <li><a href="#buttons">Buttons</a></li>
       <li><a href="#lights">Lights &amp; problems</a></li>
       <li><a href="#sounds">Change the sounds</a></li>
+      <li><a href="#banks">Timer banks</a></li>
       <li><a href="#settings">Settings</a></li>
       <li><a href="#power">Power &amp; Bluetooth</a></li>
+      <li><a href="#open">Opening the Deck</a></li>
       <li><a href="#firmware">Firmware</a></li>
       <li><a href="#specs">Specs</a></li>
       <li><a href="#models">Models &amp; what’s new</a></li>
@@ -40,10 +42,10 @@
 
   <main>
     <div class="prose">
-      <p class="eyebrow">User guide · V05</p>
-      <h1>Disc Dog Deck</h1>
+      <p class="eyebrow">User guide · Model V05</p>
+      <h1>Disc Dog Deck <span class="h1-year">2026 onward</span></h1>
       <p class="lede">A push-button timer for disc dog competitions. Press a key and the timer plays through your PA. No app, no phone, no menus.</p>
-      <p class="small muted" style="margin-top:-.75rem">Covers V05 REV1, an edition of 5. V05 REV2, in development, will have low-profile keys.</p>
+      <p class="small muted" style="margin-top:-.75rem">Covers V05 REV2: low-profile keys, each with its own light. The first five Decks (REV1, Dec 2026) have standard keys and no key lights; where they differ, it’s marked <b>REV1</b>.</p>
     </div>
 
     <!-- ============================================ -->
@@ -76,7 +78,8 @@
     <section id="buttons">
       <div class="prose">
         <h2>Buttons</h2>
-        <p>While a timer plays, the <b>leaping dog</b> light (left, between the key groups) shows its colour. The <b>sitting dog</b> light (right) blinks red/orange while paused.</p>
+        <p>While a timer plays, <b>its key lights up</b> in the colour below, and so does the <b>leaping dog</b> light (left, between the key groups). While paused, the pause key and the <b>sitting dog</b> light (right) blink red/orange.</p>
+        <p class="small muted"><b>REV1:</b> no key lights. The leaping dog light shows the colour.</p>
       </div>
 
       <div class="table-wrap">
@@ -93,7 +96,7 @@
               <tr><td>Boom</td><td><span class="dot" style="background:#ff40ff"></span>Pink</td><td><code>boom.mp3</code></td></tr>
               <tr><td>Dice</td><td><span class="dot" style="background:#ffffff"></span>White</td><td>Random file from <code>aux/</code></td></tr>
               <tr><td>Fireball</td><td><span class="dot" style="background:#e00000"></span>Red</td><td>Random file from <code>fireball/</code></td></tr>
-              <tr><td>Pause / play</td><td>Sitting dog blinks red/orange</td><td>—</td></tr>
+              <tr><td>Pause / play</td><td>Key and sitting dog blink red/orange</td><td>—</td></tr>
               <tr><td>Stop</td><td>Lights off</td><td>—</td></tr>
             </tbody>
           </table>
@@ -127,7 +130,27 @@
             <div><b>Both lights slowly pulsing amber</b><p>No card, or the card can’t be read. Push the card in until it clicks. The Deck checks every 2 seconds and recovers on its own. Still pulsing? <a href="#format">Reformat the card</a>.</p></div></div>
           <div class="light"><div class="demo redfast" aria-hidden="true"><i></i><i></i></div>
             <div><b>Both lights blink red quickly after a press</b><p>That key’s sound file is missing, or its random folder is empty. Check the names against the <a href="#sounds">card layout</a>.</p></div></div>
+          <div class="light"><div class="demo bankglow" aria-hidden="true"><i></i><i></i></div>
+            <div><b>Leaping dog glowing dim while idle</b><p>A <a href="#banks">timer bank</a> other than the default is selected. The colour tells you which.</p></div></div>
         </div>
+
+        <h3>Key lights</h3>
+        <p>The key lights repeat the status lights at the key they belong to.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>When</th><th>Key lights</th></tr></thead>
+            <tbody>
+              <tr><td>Timer playing</td><td>The key you pressed glows in its colour</td></tr>
+              <tr><td>Paused</td><td>The pause key blinks red/orange</td></tr>
+              <tr><td>Missing file or empty folder</td><td>The key you pressed flashes red</td></tr>
+              <tr><td>No card or unreadable card</td><td>Every key pulses amber</td></tr>
+              <tr><td>Switching timer bank</td><td>The keys the bank changes light in its colour for 1.5 s. All white: back to the default. All red: no <code>banks</code> folder on the card.</td></tr>
+              <tr><td>Power-up</td><td>A rainbow sweeps down the keys and back, then they flash and fade (about 2 s)</td></tr>
+              <tr><td>Idle or stopped</td><td>Off</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted">Turn the key lights or the power-up show off in <a href="#config"><code>config.txt</code></a>.</p>
 
         <div class="table-wrap">
           <table>
@@ -166,12 +189,13 @@
               <tr><td><code>aux/</code> (folder)</td><td>Dice</td><td>One file at random. Any file names, any number of files.</td></tr>
               <tr><td><code>fireball.mp3</code></td><td>Fireball</td><td>Only used when <code>FIREBALL_MODE=FIXED</code></td></tr>
               <tr><td><code>aux.mp3</code></td><td>Dice</td><td>Only used when <code>AUX_MODE=FIXED</code></td></tr>
+              <tr><td><code>banks/</code> (folder)</td><td>Timers</td><td>Optional. Other organisations’ timer sounds, see <a href="#banks">Timer banks</a></td></tr>
               <tr><td><code>config.txt</code></td><td>—</td><td>Settings, see <a href="#config">below</a></td></tr>
             </tbody>
           </table>
         </div>
         <ul>
-          <li>Everything goes at the top level of the card, except the files inside the two folders.</li>
+          <li>Everything goes at the top level of the card, except the files inside the folders.</li>
           <li>Any file can be <code>.wav</code> instead of <code>.mp3</code>. If both exist, the MP3 plays.</li>
           <li>Upper or lower case doesn’t matter.</li>
           <li>Hidden files (like the <code>._</code> files a Mac leaves behind) are ignored.</li>
@@ -189,16 +213,89 @@
         </div>
         <p class="small muted">MP3 and WAV can be mixed. Switching format between two cues adds a few milliseconds before the second starts.</p>
 
-        <h3 id="config">Random or fixed: <code>config.txt</code></h3>
-        <p>Choose whether Fireball and Dice pick a random file from their folder or always play the same one. Edit <code>config.txt</code> at the top of the card:</p>
-        <pre data-copy><code># RANDOM = random file from the folder (default)
-# FIXED  = always play fireball.mp3 / aux.mp3
+        <h3 id="config">Settings file: <code>config.txt</code></h3>
+        <p>A text file at the top of the card. Edit it on a computer.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Setting</th><th>Default</th><th>Other choices</th></tr></thead>
+            <tbody>
+              <tr><td><code>FIREBALL_MODE</code></td><td><code>RANDOM</code>: a random file from <code>fireball/</code></td><td><code>FIXED</code>: always <code>fireball.mp3</code></td></tr>
+              <tr><td><code>AUX_MODE</code></td><td><code>RANDOM</code>: a random file from <code>aux/</code></td><td><code>FIXED</code>: always <code>aux.mp3</code></td></tr>
+              <tr><td><code>KEY_LEDS</code></td><td><code>TRUE</code>: key lights on</td><td><code>FALSE</code>: key lights off</td></tr>
+              <tr><td><code>STARTUP_ANIM</code></td><td><code>TRUE</code>: light show at power-up</td><td><code>FALSE</code>: skip it</td></tr>
+              <tr><td><code>DEFAULT_BANK</code></td><td><code>DEFAULT</code>: the files at the top of the card</td><td>A bank folder name, like <code>ufo</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre data-copy><code># Disc Dog Deck settings
 FIREBALL_MODE=RANDOM
-AUX_MODE=RANDOM</code></pre>
-        <p class="small muted">No <code>config.txt</code>? The Deck writes one with these defaults the first time it starts. A typo or missing line falls back to <code>RANDOM</code>.</p>
+AUX_MODE=RANDOM
+KEY_LEDS=TRUE
+STARTUP_ANIM=TRUE
+DEFAULT_BANK=DEFAULT</code></pre>
+        <ul>
+          <li>One setting per line. Lines starting with <code>#</code> are notes and are ignored. Don’t put a note after a setting on the same line.</li>
+          <li>Upper or lower case doesn’t matter. <code>ON</code>/<code>OFF</code>, <code>YES</code>/<code>NO</code> and <code>1</code>/<code>0</code> also work for <code>TRUE</code>/<code>FALSE</code>.</li>
+          <li>A missing line or a typo uses the default.</li>
+          <li>No <code>config.txt</code>? The Deck writes one with the defaults, with notes, the first time it starts.</li>
+        </ul>
 
         <h3 id="format">Formatting the card</h3>
         <p>Use <b>FAT32</b> (or exFAT for cards over 32 GB). For the smoothest playback, pick a large allocation unit (32–64 KB) and copy all the files at once.</p>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <section id="banks">
+      <div class="prose">
+        <h2>Timer banks</h2>
+        <p>Organisations use different timer calls. A <b>bank</b> is one organisation’s set of timer sounds, and you can switch between banks at the field. The files at the top of the card are the <b>default bank</b> (the UpDog set).</p>
+
+        <h3>Set up banks</h3>
+        <ol>
+          <li>Make a folder called <code>banks</code> at the top of the card.</li>
+          <li>Inside it, make one folder per organisation, like <code>ufo</code> or <code>usddn</code>.</li>
+          <li>Put in only the timers that organisation does differently, named like the top-level files.</li>
+        </ol>
+        <pre><code>banks/
+  ufo/
+    60s.mp3
+    90s.mp3
+    120s.mp3
+  usddn/
+    90s.mp3
+    120s.mp3</code></pre>
+        <ul>
+          <li>A key with no file in the bank plays its normal file. So a key always means the same length; only the style of the call changes.</li>
+          <li><b>Fireball</b> can have its own <code>fireball.mp3</code> or <code>fireball/</code> folder in a bank. <b>Dice</b> always plays from the top-level <code>aux/</code>.</li>
+          <li>Up to 8 banks, with folder names up to 15 characters.</li>
+          <li>Banks come in alphabetical order. To choose the order, start the names with a number: <code>1-ufo</code>, <code>2-usddn</code>.</li>
+        </ul>
+
+        <h3>Switch banks</h3>
+        <p>Hold <kbd>■</kbd> for 2 seconds, keep holding, and press <kbd>▶❚❚</kbd>. Each press steps to the next bank: default → first bank → … → last bank → default.</p>
+        <ul>
+          <li>Only works while nothing is playing.</li>
+          <li>For 1.5 s, the keys the new bank changes light up in its colour. All keys white means you’re back on the default.</li>
+          <li>While a bank other than the default is selected, the leaping dog light glows dim in the bank’s colour.</li>
+          <li>The Deck starts in the default bank each time it’s plugged in. To start in another bank, set <code>DEFAULT_BANK</code> in <a href="#config"><code>config.txt</code></a>.</li>
+        </ul>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Bank</th><th>Colour</th></tr></thead>
+            <tbody>
+              <tr><td>Default</td><td><span class="dot" style="background:#ffffff"></span>White</td></tr>
+              <tr><td>1st</td><td><span class="dot" style="background:#00e5e5"></span>Cyan</td></tr>
+              <tr><td>2nd</td><td><span class="dot" style="background:#ff00ff"></span>Magenta</td></tr>
+              <tr><td>3rd</td><td><span class="dot" style="background:#1d4ed8"></span>Blue</td></tr>
+              <tr><td>4th</td><td><span class="dot" style="background:#80c800"></span>Lime</td></tr>
+              <tr><td>5th</td><td><span class="dot" style="background:#8000ff"></span>Purple</td></tr>
+              <tr><td>6th</td><td><span class="dot" style="background:#ffaa00"></span>Yellow</td></tr>
+              <tr><td>7th</td><td><span class="dot" style="background:#00a08c"></span>Teal</td></tr>
+              <tr><td>8th</td><td><span class="dot" style="background:#ff60a0"></span>Pink</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -214,10 +311,11 @@ AUX_MODE=RANDOM</code></pre>
               <tr><td><kbd>60</kbd></td><td>Lights full brightness (default)</td></tr>
               <tr><td><kbd>75</kbd></td><td>Lights dim</td></tr>
               <tr><td><kbd>90</kbd></td><td>Hidden Rainbow Disco Party Mode on/off: random colours while a timer plays</td></tr>
+              <tr><td><kbd>▶❚❚</kbd></td><td>Next <a href="#banks">timer bank</a> (only while nothing is playing)</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="small muted">Pressing stop also ends any timer that is playing. Settings reset when the Deck is unplugged. Fireball and dice modes live in <a href="#config"><code>config.txt</code></a>.</p>
+        <p class="small muted">Pressing stop also ends any timer that is playing. Brightness applies to all the lights, key lights included. These settings reset when the Deck is unplugged. Everything else lives in <a href="#config"><code>config.txt</code></a>.</p>
       </div>
     </section>
 
@@ -235,12 +333,44 @@ AUX_MODE=RANDOM</code></pre>
     </section>
 
     <!-- ============================================ -->
+    <section id="open">
+      <div class="prose">
+        <h2>Opening the Deck</h2>
+        <p>You only need to open the Deck for a firmware update. The cover is held on by five <b>M2 plastite screws</b> (screws that cut their own thread in plastic). There are no screws on the underside.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Holes</th><th>Screw</th><th>How many</th></tr></thead>
+            <tbody>
+              <tr><td>Bottom</td><td>M2 × 6 mm plastite</td><td>3</td></tr>
+              <tr><td>Top</td><td>M2 × 12 mm plastite</td><td>2</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ol>
+          <li>Unplug the Deck.</li>
+          <li>Take out the five screws, and keep the long and short ones apart.</li>
+          <li>Lift off the cover.</li>
+        </ol>
+        <h3>Closing it again</h3>
+        <ol>
+          <li>Put the cover back on.</li>
+          <li>Long screws go in the two top holes, short ones in the three bottom holes.</li>
+          <li>Turn each screw <b>backwards</b> until you feel it drop into its thread, then tighten gently. Stop as soon as it’s snug.</li>
+        </ol>
+        <div class="callout warn" role="note"><span class="ic" aria-hidden="true">⚠</span>
+          <p><b>Don’t overtighten.</b> Plastite screws strip the plastic if forced, and starting a new thread each time wears the hole out.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
     <section id="firmware">
       <div class="prose">
         <h2>Firmware update</h2>
+        <p>Firmware updates add features and fixes. Key lights, timer banks and the newer <code>config.txt</code> settings all came this way. Your card, sounds and <code>config.txt</code> stay as they are; new settings start at their defaults.</p>
         <p>Latest V05 firmware: <span class="soon">download link coming</span></p>
         <ol>
-          <li>Open the Deck to reach the <b>BOOTSEL</b> button on the board. <span class="soon">steps coming</span></li>
+          <li><a href="#open">Open the Deck</a> to reach the <b>BOOTSEL</b> button on the board. <span class="soon">button location coming</span></li>
           <li>Unplug the Deck, then hold <b>BOOTSEL</b>.</li>
           <li>Keep holding and connect the Deck to your computer with USB-C.</li>
           <li>A drive called <code>RPI-RP2</code> appears. Let go of BOOTSEL.</li>
@@ -257,15 +387,14 @@ AUX_MODE=RANDOM</code></pre>
       <div class="prose"><h2>Specs</h2></div>
       <div class="specs">
         <div class="spec"><h3>Body</h3><dl>
-          <dt>Case</dt><dd>3D-printed PETG</dd>
+          <dt>Case</dt><dd>3D-printed PETG, cover held by 5 M2 screws</dd>
           <dt>Size</dt><dd><span class="soon">to be confirmed</span></dd>
-          <dt>Board</dt><dd>79 × 128 mm</dd>
-          <dt>Keys</dt><dd>12 MX-style mechanical (REV1)</dd>
-          <dt>Lights</dt><dd>2 RGB + power</dd>
+          <dt>Keys</dt><dd>12 Gateron KS-33 low-profile, each with an RGB light (REV1: MX-style, no key lights)</dd>
+          <dt>Lights</dt><dd>12 key + 2 status RGB + power</dd>
           <dt>Weather</dt><dd><b>Not</b> waterproof</dd>
         </dl></div>
         <div class="spec"><h3>Audio</h3><dl>
-          <dt>DAC</dt><dd>TI PCM5102A stereo (112 dB rated)</dd>
+          <dt>DAC</dt><dd>TI PCM5100A stereo (REV1: PCM5102A)</dd>
           <dt>Output</dt><dd>3.5 mm TRS stereo</dd>
           <dt>Files</dt><dd>MP3, 16-bit WAV</dd>
           <dt>Rates</dt><dd>44.1 or 48 kHz</dd>
@@ -291,37 +420,46 @@ AUX_MODE=RANDOM</code></pre>
       <div class="prose">
         <h2>Models &amp; what’s new</h2>
         <h3>Which Deck do I have?</h3>
-        <p>Look at the microSD card. <b>V05</b> has files named after the keys (<code>60s.mp3</code>, a <code>fireball/</code> folder) and a <code>config.txt</code>. <b>V03</b> has numbered files (<code>001 60s.mp3</code>) and folders named <code>55</code> and <code>56</code>. <a href="v03.html">V03 guide →</a></p>
+        <p>Look at the microSD card. Decks from <b>2026 onward</b> (V05) have files named after the keys (<code>60s.mp3</code>, a <code>fireball/</code> folder) and a <code>config.txt</code>. <b>2025–2026</b> Decks (V03) have numbered files (<code>001 60s.mp3</code>) and folders named <code>55</code> and <code>56</code>. <a href="v03.html">2025–2026 guide →</a></p>
+        <p>On a 2026 Deck, a light under each key means REV2. Taller keys with no key lights means REV1.</p>
 
-        <h3>New in V05</h3>
+        <h3>New since 2026</h3>
         <ul>
+          <li><b>Low-profile keys with a light under each</b> (REV2).</li>
+          <li><b>Timer banks:</b> switch between organisations’ timer calls at the field.</li>
           <li><b>Named sound files.</b> Replace one timer without recopying the card.</li>
           <li><b>Any number of random sounds</b> in <code>fireball/</code> and <code>aux/</code>, with any names.</li>
-          <li><b>Settings on the card</b> (<code>config.txt</code>) instead of a switch inside the case.</li>
+          <li><b>Settings on the card</b> (<code>config.txt</code>) instead of a switch inside the case, and <b>firmware updates</b> that add features.</li>
           <li><b>Status lights</b> for card problems, and the card can be swapped while the Deck is on.</li>
           <li><b>Push-push card slot</b> and <b>PETG case</b>, which is tougher and handles heat better than the earlier PLA.</li>
-          <li><b>New audio hardware:</b> a PCM5102A DAC driven directly by the RP2040, replacing the MP3 player module.</li>
+          <li><b>New audio hardware:</b> a TI stereo DAC driven directly by the RP2040, replacing the MP3 player module.</li>
           <li>No more <code>dot_clean</code> on a Mac.</li>
         </ul>
 
         <h3>Model history</h3>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Model</th><th>When</th><th>Notes</th></tr></thead>
+            <thead><tr><th>When</th><th>Model</th><th>Notes</th></tr></thead>
             <tbody>
-              <tr><td>V01 / V02</td><td>Before Oct 2025</td><td>Prototypes only.</td></tr>
-              <tr><td>V03 REV2</td><td>Oct 2025 – Jul 2026</td><td>First production Deck. Raspberry Pi Pico + DFPlayer MP3 module, PLA case.</td></tr>
-              <tr><td>V03 REV3</td><td>Jul 2026</td><td>Edition of 5. Same as REV2, plus extra USB power filtering.</td></tr>
-              <tr><td>V04</td><td>Aug 2026</td><td>Prototype only.</td></tr>
-              <tr><td>V05 REV1</td><td>Dec 2026 –</td><td>Current. Edition of 5. RP2040 on the board, PCM5102A DAC, PETG case.</td></tr>
-              <tr><td>V05 REV2</td><td>Upcoming</td><td>Low-profile keys.</td></tr>
+              <tr><td>Before Oct 2025</td><td class="nowrap">V01 / V02</td><td>Prototypes only.</td></tr>
+              <tr><td>Oct 2025 – Jul 2026</td><td class="nowrap">V03 REV2</td><td>First production Deck. Raspberry Pi Pico + DFPlayer MP3 module, PLA case.</td></tr>
+              <tr><td>Jul 2026</td><td class="nowrap">V03 REV3</td><td>Edition of 5. Same as REV2, plus extra USB power filtering.</td></tr>
+              <tr><td>Aug 2026</td><td class="nowrap">V04</td><td>Prototype only.</td></tr>
+              <tr><td>Dec 2026</td><td class="nowrap">V05 REV1</td><td>Edition of 5. RP2040 on the board, PCM5102A DAC, PETG case, MX-style keys.</td></tr>
+              <tr><td>Early 2027</td><td class="nowrap">V05 REV2</td><td>Current. Low-profile keys with a light under each, PCM5100A DAC, screw-on cover with no standoffs.</td></tr>
             </tbody>
           </table>
         </div>
-        <figure>
-          <img width="1400" height="1050" src="images/prototypes-v01-v02.jpg" alt="Two early Disc Dog Deck prototypes side by side: a teal one with six fireball keys and a copper one close to the final layout" loading="lazy">
-          <figcaption>Prototypes of the V01 and V02 Decks.</figcaption>
-        </figure>
+        <div class="figrow">
+          <figure>
+            <img width="1400" height="1050" src="images/prototypes-v01-v02.jpg" alt="Two early Disc Dog Deck prototypes side by side: a teal one with six fireball keys and a copper one close to the final layout" loading="lazy">
+            <figcaption>Prototypes of the V01 and V02 Decks.</figcaption>
+          </figure>
+          <figure>
+            <img width="1200" height="1200" src="images/deck-in-grass.jpg" alt="A 2025–2026 Disc Dog Deck (V03) lying in the grass, showing its twelve keys" loading="lazy">
+            <figcaption>The 2025–2026 Deck (V03).</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -338,6 +476,7 @@ AUX_MODE=RANDOM</code></pre>
         <details>
           <summary style="cursor:pointer;font-weight:600">Guide updates</summary>
           <ul class="small" style="margin-top:.5rem">
+            <li><b>28 Dec 2026:</b> Updated for REV2: key lights, timer banks, new settings, opening the Deck.</li>
             <li><b>16 Dec 2026:</b> First V05 guide.</li>
           </ul>
         </details>
@@ -351,10 +490,10 @@ AUX_MODE=RANDOM</code></pre>
     <span>Disc Dog Deck</span>
     <a href="https://www.etsy.com/listing/4387106969/disc-dog-deck">Buy on Etsy</a>
     <a href="mailto:spin.eves.89@icloud.com">Contact</a>
-    <a href="v03.html">V03 guide</a>
+    <a href="v03.html">2025–2026 guide</a>
   </div>
 </footer>
 
-<script src="guide.js?v=8cb00952"></script>
+<script src="guide.js?v=12c7b473"></script>
 </body>
 </html>
