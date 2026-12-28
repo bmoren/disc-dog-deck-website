@@ -397,7 +397,7 @@ STOPWATCH=FALSE</code></pre>
     <section id="open">
       <div class="prose">
         <h2>Opening the Deck</h2>
-        <p>You shouldn’t need to open the Deck: <a href="#firmware">firmware updates</a> go through the microSD card or USB. If you do, the cover is held on by five <b>M2 plastite screws</b> (screws that cut their own thread in plastic). There are no screws on the underside.</p>
+        <p>You shouldn’t need to open the Deck: <a href="#firmware">firmware updates</a> go through the microSD card or USB. If you do, the faceplate is held on by five <b>M2 plastite screws</b> (screws that cut their own thread in plastic). There are no screws on the underside.</p>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Holes</th><th>Screw</th><th>How many</th></tr></thead>
@@ -410,11 +410,11 @@ STOPWATCH=FALSE</code></pre>
         <ol>
           <li>Unplug the Deck.</li>
           <li>Take out the five screws, and keep the long and short ones apart.</li>
-          <li>Lift off the cover.</li>
+          <li>Lift off the faceplate. The <b>BOOTSEL</b> button is in the upper left corner of the board.</li>
         </ol>
         <h3>Closing it again</h3>
         <ol>
-          <li>Put the cover back on.</li>
+          <li>Put the faceplate back on.</li>
           <li>Long screws go in the two top holes, short ones in the three bottom holes.</li>
           <li>Turn each screw <b>backwards</b> until you feel it drop into its thread, then tighten gently. Stop as soon as it’s snug.</li>
         </ol>
@@ -451,7 +451,14 @@ STOPWATCH=FALSE</code></pre>
         </ol>
 
         <h3>If neither works: BOOTSEL</h3>
-        <p>The <b>BOOTSEL</b> button on the board always works, even if the firmware is damaged. <a href="#open">Open the Deck</a>, hold BOOTSEL while connecting USB-C, then continue from step 3 of <i>Over USB</i>. <span class="soon">button location coming</span></p>
+        <p>The <b>BOOTSEL</b> button always works, even if the firmware is damaged. It’s inside the Deck, so the faceplate has to come off.</p>
+        <ol>
+          <li><a href="#open">Remove the faceplate</a>. BOOTSEL is the small button in the <b>upper left corner</b> of the board.</li>
+          <li>Hold BOOTSEL and connect the Deck to your computer with USB-C.</li>
+          <li>A drive called <code>RPI-RP2</code> appears. Let go of BOOTSEL.</li>
+          <li>Drag the <code>.uf2</code> file onto <code>RPI-RP2</code>. The Deck updates and restarts.</li>
+          <li><a href="#open">Put the faceplate back</a>.</li>
+        </ol>
         <p class="small muted"><b>REV1:</b> the first update to firmware with these features has to use BOOTSEL. After that, the card and USB methods work.</p>
 
         <div class="callout warn" role="note"><span class="ic" aria-hidden="true">⚠</span>
@@ -465,7 +472,7 @@ STOPWATCH=FALSE</code></pre>
       <div class="prose"><h2>Specs</h2></div>
       <div class="specs">
         <div class="spec"><h3>Body</h3><dl>
-          <dt>Case</dt><dd>3D-printed PETG, cover held by 5 M2 screws</dd>
+          <dt>Case</dt><dd>3D-printed PETG, faceplate held by 5 M2 screws</dd>
           <dt>Size</dt><dd><span class="soon">to be confirmed</span></dd>
           <dt>Keys</dt><dd>12 Gateron KS-33 low-profile, each with an RGB light (REV1: MX-style, no key lights)</dd>
           <dt>Lights</dt><dd>12 key + 2 status RGB + power</dd>
@@ -525,7 +532,7 @@ STOPWATCH=FALSE</code></pre>
               <tr><td>Jul 2026</td><td class="nowrap">V03 REV3</td><td>Edition of 5. Same as REV2, plus extra USB power filtering.</td></tr>
               <tr><td>Aug 2026</td><td class="nowrap">V04</td><td>Prototype only.</td></tr>
               <tr><td>Dec 2026</td><td class="nowrap">V05 REV1</td><td>Edition of 5. RP2040 on the board, PCM5102A DAC, PETG case, MX-style keys.</td></tr>
-              <tr><td>2027</td><td class="nowrap">V05 REV2</td><td>Current. Low-profile keys with a light under each, PCM5100A DAC, screw-on cover with no standoffs.</td></tr>
+              <tr><td>2027</td><td class="nowrap">V05 REV2</td><td>Current. Low-profile keys with a light under each, PCM5100A DAC, screw-on faceplate with no standoffs.</td></tr>
             </tbody>
           </table>
         </div>
