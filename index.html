@@ -255,7 +255,7 @@ DEFAULT_BANK=DEFAULT</code></pre>
         <ol>
           <li>Make a folder called <code>banks</code> at the top of the card.</li>
           <li>Inside it, make one folder per organisation, like <code>ufo</code> or <code>usddn</code>.</li>
-          <li>Put in only the timers that organisation does differently, named like the top-level files.</li>
+          <li>Put in only the files that organisation does differently, named like the top-level files. Banks can replace the seven timer keys (15–135) and Boom.</li>
         </ol>
         <pre><code>banks/
   ufo/
@@ -267,7 +267,7 @@ DEFAULT_BANK=DEFAULT</code></pre>
     120s.mp3</code></pre>
         <ul>
           <li>A key with no file in the bank plays its normal file. So a key always means the same length; only the timer file changes.</li>
-          <li><b>Fireball</b> can have its own <code>fireball.mp3</code> or <code>fireball/</code> folder in a bank. <b>Dice</b> always plays from the top-level <code>aux/</code>.</li>
+          <li><b>Fireball and Dice ignore banks.</b> They always play from the top of the card: a random file from <code>fireball/</code> or <code>aux/</code>, or <code>fireball.mp3</code> / <code>aux.mp3</code> in <a href="#config">FIXED mode</a>. Don’t put them in a bank folder.</li>
           <li>Up to 8 banks, with folder names up to 15 characters.</li>
           <li>Banks come in alphabetical order. To choose the order, start the names with a number: <code>1-ufo</code>, <code>2-usddn</code>.</li>
         </ul>
