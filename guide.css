@@ -384,13 +384,19 @@ pre code { border: 0; padding: 0; white-space: pre; }
 
 /* ---------------- specs ---------------- */
 
+/* Four boxes: 4 across on wide screens, 2 × 2 below that, stacked on phones,
+   so a row is never left with one odd box. Lines drawn by the gaps, like .steps. */
 .specs {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   border: 2px solid var(--ink);
+  gap: 2px;
+  background: var(--ink);
   margin: 1rem 0 1.25rem;
 }
-.spec { padding: 0 0 .7rem; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); margin: 0 -1px -1px 0; }
+@media (max-width: 1200px) { .specs { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px)  { .specs { grid-template-columns: 1fr; } }
+.spec { padding: 0 0 .7rem; background: var(--paper); }
 .spec h3 {
   margin: 0 0 .55rem;
   padding: .4rem .8rem;
