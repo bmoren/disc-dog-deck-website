@@ -303,7 +303,7 @@ STOPWATCH=FALSE</code></pre>
         <ul>
           <li>A key with no file in the bank plays its normal file. So a key always means the same length; only the timer file changes.</li>
           <li><b>Fireball and Dice ignore banks.</b> They always play from the top of the card: a random file from <code>fireball/</code> or <code>aux/</code>, or <code>fireball.mp3</code> / <code>aux.mp3</code> in <a href="#config">FIXED mode</a>. Don’t put them in a bank folder.</li>
-          <li>Up to 8 banks, with folder names up to 15 characters.</li>
+          <li>Up to 8 banks, with folder names up to 15 characters. An empty folder, or one with no correctly named timer files, is skipped.</li>
           <li>Banks come in alphabetical order. To choose the order, start the names with a number: <code>1-tossfetch</code>, <code>2-skyhoundz</code>.</li>
         </ul>
 
