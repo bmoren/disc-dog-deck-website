@@ -228,7 +228,7 @@
               <tr><td><code>AUX_MODE</code></td><td><code>RANDOM</code>: a random file from <code>aux/</code></td><td><code>FIXED</code>: always <code>aux.mp3</code></td></tr>
               <tr><td><code>KEY_LEDS</code></td><td><code>TRUE</code>: key lights on</td><td><code>FALSE</code>: key lights off</td></tr>
               <tr><td><code>STARTUP_ANIM</code></td><td><code>TRUE</code>: light show at power-up</td><td><code>FALSE</code>: skip it</td></tr>
-              <tr><td><code>DEFAULT_BANK</code></td><td><code>DEFAULT</code>: the files at the top of the card</td><td>A bank folder name, like <code>ufo</code></td></tr>
+              <tr><td><code>DEFAULT_BANK</code></td><td><code>DEFAULT</code>: the files at the top of the card</td><td>A bank folder name, exactly as on the card, like <code>4-ufo</code></td></tr>
               <tr><td><code>STOPWATCH</code></td><td><code>FALSE</code>: off at power-up</td><td><code>TRUE</code>: <a href="#stopwatch">stopwatch mode</a> on at power-up</td></tr>
             </tbody>
           </table>
@@ -264,11 +264,11 @@ STOPWATCH=FALSE</code></pre>
           <table>
             <thead><tr><th>Bank</th><th>Colour</th><th>Keys it changes</th></tr></thead>
             <tbody>
-              <tr><td>Default: UpDog</td><td><span class="dot" style="background:#ff4600"></span>Orange</td><td>All keys play the UpDog timers</td></tr>
-              <tr><td>K9 Frisbee Toss &amp; Fetch</td><td><span class="dot" style="background:#00e5e5"></span>Cyan</td><td><kbd>60</kbd> “Ready, Set, Go” · <kbd>90</kbd> League</td></tr>
-              <tr><td>UFO World Cup Series</td><td><span class="dot" style="background:#ff00ff"></span>Magenta</td><td><kbd>60</kbd> Throw &amp; Catch, fast “Ready, Set, Go” · <kbd>90</kbd> Freestyle · <kbd>120</kbd> Freestyle</td></tr>
-              <tr><td>USDDN</td><td><span class="dot" style="background:#1d4ed8"></span>Blue</td><td><kbd>90</kbd> Toss &amp; Fetch, “Time begins” · <kbd>120</kbd> Freestyle</td></tr>
-              <tr><td>Skyhoundz</td><td><span class="dot" style="background:#80c800"></span>Lime</td><td><kbd>60</kbd> Distance/Accuracy · <kbd>90</kbd> Freestyle</td></tr>
+              <tr><td>Default: UpDog</td><td class="nowrap"><span class="dot" style="background:#ff4600"></span>Orange</td><td>All keys play the UpDog timers</td></tr>
+              <tr><td>K9 Frisbee Toss &amp; Fetch</td><td class="nowrap"><span class="dot" style="background:#00e5e5"></span>Cyan</td><td><kbd>60</kbd> “Ready, Set, Go” · <kbd>90</kbd> League</td></tr>
+              <tr><td>Skyhoundz</td><td class="nowrap"><span class="dot" style="background:#ff00ff"></span>Magenta</td><td><kbd>60</kbd> Distance/Accuracy · <kbd>90</kbd> Freestyle</td></tr>
+              <tr><td>USDDN</td><td class="nowrap"><span class="dot" style="background:#1d4ed8"></span>Blue</td><td><kbd>90</kbd> Toss &amp; Fetch, “Time begins” · <kbd>120</kbd> Freestyle</td></tr>
+              <tr><td>UFO World Cup Series</td><td class="nowrap"><span class="dot" style="background:#80c800"></span>Lime</td><td><kbd>60</kbd> Throw &amp; Catch, fast “Ready, Set, Go” · <kbd>90</kbd> Freestyle · <kbd>120</kbd> Freestyle</td></tr>
             </tbody>
           </table>
         </div>
@@ -281,28 +281,28 @@ STOPWATCH=FALSE</code></pre>
         <h3>Set up banks</h3>
         <ol>
           <li>Make a folder called <code>banks</code> at the top of the card.</li>
-          <li>Inside it, make one folder per organisation, like <code>2-ufo</code> or <code>3-usddn</code>.</li>
+          <li>Inside it, make one folder per organisation, like <code>2-skyhoundz</code> or <code>3-usddn</code>.</li>
           <li>Put in only the files that organisation does differently, named like the top-level files. Banks can replace the seven timer keys (15–135) and Boom.</li>
         </ol>
         <pre><code>banks/
   1-tossfetch/
     60s_go2.18.mp3
     90s.mp3
-  2-ufo/
-    60s_go1.11.mp3
+  2-skyhoundz/
+    60s_go0.25.mp3
     90s.mp3
-    120s.mp3
   3-usddn/
     90s.mp3
     120s.mp3
-  4-skyhoundz/
-    60s_go0.25.mp3
-    90s.mp3</code></pre>
+  4-ufo/
+    60s_go1.11.mp3
+    90s.mp3
+    120s.mp3</code></pre>
         <ul>
           <li>A key with no file in the bank plays its normal file. So a key always means the same length; only the timer file changes.</li>
           <li><b>Fireball and Dice ignore banks.</b> They always play from the top of the card: a random file from <code>fireball/</code> or <code>aux/</code>, or <code>fireball.mp3</code> / <code>aux.mp3</code> in <a href="#config">FIXED mode</a>. Don’t put them in a bank folder.</li>
           <li>Up to 8 banks, with folder names up to 15 characters.</li>
-          <li>Banks come in alphabetical order. To choose the order, start the names with a number: <code>1-tossfetch</code>, <code>2-ufo</code>.</li>
+          <li>Banks come in alphabetical order. To choose the order, start the names with a number: <code>1-tossfetch</code>, <code>2-skyhoundz</code>.</li>
         </ul>
 
         <h3>Switch banks</h3>
