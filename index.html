@@ -259,22 +259,23 @@ STOPWATCH=FALSE</code></pre>
         <p>Organisations use different timer files. A <b>bank</b> is one organisation’s set of timer sounds, and you can switch between banks at the field. The files at the top of the card are the <b>default bank</b> (the UpDog set).</p>
 
         <h3>Banks on the card</h3>
-        <p>The Deck’s card comes with the UpDog default and three more banks:</p>
+        <p>The Deck’s card comes with the UpDog default and four more banks:</p>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Bank</th><th>Colour</th><th>Keys it changes</th></tr></thead>
             <tbody>
               <tr><td>Default: UpDog</td><td><span class="dot" style="background:#ff4600"></span>Orange</td><td>All keys play the UpDog timers</td></tr>
               <tr><td>K9 Frisbee Toss &amp; Fetch</td><td><span class="dot" style="background:#00e5e5"></span>Cyan</td><td><kbd>60</kbd> “Ready, Set, Go” · <kbd>90</kbd> League</td></tr>
-              <tr><td>Skyhoundz / UFO</td><td><span class="dot" style="background:#ff00ff"></span>Magenta</td><td><kbd>60</kbd> Throw &amp; Catch, fast “Ready, Set, Go” · <kbd>90</kbd> Freestyle · <kbd>120</kbd> Freestyle</td></tr>
+              <tr><td>UFO World Cup Series</td><td><span class="dot" style="background:#ff00ff"></span>Magenta</td><td><kbd>60</kbd> Throw &amp; Catch, fast “Ready, Set, Go” · <kbd>90</kbd> Freestyle · <kbd>120</kbd> Freestyle</td></tr>
               <tr><td>USDDN</td><td><span class="dot" style="background:#1d4ed8"></span>Blue</td><td><kbd>90</kbd> Toss &amp; Fetch, “Time begins” · <kbd>120</kbd> Freestyle</td></tr>
+              <tr><td>Skyhoundz</td><td><span class="dot" style="background:#80c800"></span>Lime</td><td><kbd>60</kbd> Distance/Accuracy · <kbd>90</kbd> Freestyle</td></tr>
             </tbody>
           </table>
         </div>
-        <p>Every other key keeps its UpDog timer. Both bank <kbd>60</kbd> timers work with <a href="#stopwatch">stopwatch mode</a>.</p>
+        <p>Every other key keeps its UpDog timer. All three bank <kbd>60</kbd> timers work with <a href="#stopwatch">stopwatch mode</a>.</p>
 
         <h3>Timer credits</h3>
-        <p>The default bank’s timers are by the <a href="https://updogchallenge.com/">UpDog Challenge</a>. The timers in the other banks are by <a href="https://discdoguniversity.com/">Disc Dog University</a> and Jeff Scheetz (<a href="https://www.kcdiscdogs.com/">KC Disc Dogs</a>). All are used with permission.</p>
+        <p>The default bank’s timers are by the <a href="https://updogchallenge.com/">UpDog Challenge</a>. The timers in the other banks are by <a href="https://discdoguniversity.com/">Disc Dog University</a> and Jeff Scheetz (<a href="https://www.kcdiscdogs.com/">KC Disc Dogs</a>); the Skyhoundz bank uses the official <a href="https://skyhoundz.com/">Skyhoundz</a> timers from Disc Dog University. All are used with permission.</p>
         <p>The dice sounds and the stopwatch voice clips are original works © 2026 Disc Dog Deck. All rights reserved.</p>
 
         <h3>Set up banks</h3>
@@ -293,7 +294,10 @@ STOPWATCH=FALSE</code></pre>
     120s.mp3
   3-usddn/
     90s.mp3
-    120s.mp3</code></pre>
+    120s.mp3
+  4-skyhoundz/
+    60s_go0.25.mp3
+    90s.mp3</code></pre>
         <ul>
           <li>A key with no file in the bank plays its normal file. So a key always means the same length; only the timer file changes.</li>
           <li><b>Fireball and Dice ignore banks.</b> They always play from the top of the card: a random file from <code>fireball/</code> or <code>aux/</code>, or <code>fireball.mp3</code> / <code>aux.mp3</code> in <a href="#config">FIXED mode</a>. Don’t put them in a bank folder.</li>
@@ -582,7 +586,7 @@ STOPWATCH=FALSE</code></pre>
         <details>
           <summary style="cursor:pointer;font-weight:600">Guide updates</summary>
           <ul class="small" style="margin-top:.5rem">
-            <li><b>29 Dec 2026:</b> Skyhoundz games use the Skyhoundz / UFO bank.</li>
+            <li><b>29 Dec 2026:</b> Skyhoundz bank added, with the official Skyhoundz timers.</li>
             <li><b>28 Dec 2026:</b> Banks on the card (Toss &amp; Fetch, UFO, USDDN), timer credits; the default bank’s colour is now orange.</li>
             <li><b>28 Dec 2026:</b> Stopwatch mode: tap stop to hear the last time again. Board size added.</li>
             <li><b>28 Dec 2026:</b> Firmware updates from the microSD card or over USB, without opening the Deck.</li>
